@@ -1,7 +1,9 @@
 import ArticleIcon from '@mui/icons-material/Article'
 import CodeIcon from '@mui/icons-material/Code'
 import ContactMailIcon from '@mui/icons-material/ContactMail'
+import DarkModeIcon from '@mui/icons-material/DarkMode'
 import FolderOpenIcon from '@mui/icons-material/FolderOpen'
+import LightModeIcon from '@mui/icons-material/LightMode'
 import HistoryIcon from '@mui/icons-material/History'
 import MenuIcon from '@mui/icons-material/Menu'
 import PersonIcon from '@mui/icons-material/Person'
@@ -22,6 +24,7 @@ import {
   Skeleton,
   Stack,
   Toolbar,
+  Tooltip,
   Typography,
 } from '@mui/material'
 import { Outlet, useNavigate, useRouterState } from '@tanstack/react-router'
@@ -72,6 +75,8 @@ export function Layout() {
   const mobileNavOpen = useAppStore((state) => state.mobileNavOpen)
   const setMobileNavOpen = useAppStore((state) => state.setMobileNavOpen)
   const toggleMobileNav = useAppStore((state) => state.toggleMobileNav)
+  const themeMode = useAppStore((state) => state.themeMode)
+  const toggleTheme = useAppStore((state) => state.toggleTheme)
 
   const currentLabel =
     NAV_ITEMS.find((item) => item.to === pathname)?.label ?? 'Portfolio'
@@ -80,6 +85,16 @@ export function Layout() {
     setMobileNavOpen(false)
     void navigate({ to })
   }
+
+  const themeToggleLabel =
+    themeMode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+  const themeToggle = (
+    <Tooltip title={themeToggleLabel}>
+      <IconButton onClick={toggleTheme} aria-label={themeToggleLabel}>
+        {themeMode === 'dark' ? <LightModeIcon /> : <DarkModeIcon />}
+      </IconButton>
+    </Tooltip>
+  )
 
   const navContent = (
     <Stack sx={{ height: '100%' }}>
@@ -91,7 +106,7 @@ export function Layout() {
             fontSize: 26,
             fontWeight: 700,
             bgcolor: 'primary.main',
-            color: '#06222b',
+            color: 'primary.contrastText',
           }}
         >
           {data ? initials(data.personal.name) : <ArticleIcon />}
@@ -120,9 +135,12 @@ export function Layout() {
       </List>
       <Divider />
       <Box sx={{ px: 3, py: 2 }}>
-        <Typography variant="caption" color="text.secondary">
-          Data: local JSON via TanStack Query
-        </Typography>
+        <Stack direction="row" alignItems="center" justifyContent="space-between">
+          <Typography variant="caption" color="text.secondary">
+            Data: local JSON via TanStack Query
+          </Typography>
+          {themeToggle}
+        </Stack>
       </Box>
     </Stack>
   )
@@ -180,6 +198,7 @@ export function Layout() {
             <Typography variant="h6" sx={{ flexGrow: 1 }}>
               {currentLabel}
             </Typography>
+            {themeToggle}
           </Toolbar>
         </AppBar>
 

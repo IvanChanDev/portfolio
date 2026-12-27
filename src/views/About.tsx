@@ -64,7 +64,7 @@ export function About() {
                 fontSize: 36,
                 fontWeight: 700,
                 bgcolor: 'primary.main',
-                color: '#06222b',
+                color: 'primary.contrastText',
               }}
             >
               {initials(personal.name)}
