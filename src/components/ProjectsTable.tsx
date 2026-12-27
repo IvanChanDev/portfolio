@@ -1,0 +1,253 @@
+import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward'
+import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward'
+import GitHubIcon from '@mui/icons-material/GitHub'
+import LaunchIcon from '@mui/icons-material/Launch'
+import SearchIcon from '@mui/icons-material/Search'
+import UnfoldMoreIcon from '@mui/icons-material/UnfoldMore'
+import {
+  Box,
+  Button,
+  Chip,
+  FormControl,
+  IconButton,
+  InputLabel,
+  MenuItem,
+  Select,
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  TextField,
+  Typography,
+} from '@mui/material'
+import {
+  flexRender,
+  getCoreRowModel,
+  getFilteredRowModel,
+  getPaginationRowModel,
+  getSortedRowModel,
+  useReactTable,
+} from '@tanstack/react-table'
+import type { ColumnDef, SortingState } from '@tanstack/react-table'
+import { useMemo, useState } from 'react'
+import { useAppStore } from '../store/useAppStore'
+import type { Project } from '../types/portfolio'
+
+export function ProjectsTable({ projects }: { projects: Project[] }) {
+  const [sorting, setSorting] = useState<SortingState>([{ id: 'year', desc: true }])
+  const [pageSize, setPageSize] = useState(5)
+  const projectSearch = useAppStore((state) => state.projectSearch)
+  const setProjectSearch = useAppStore((state) => state.setProjectSearch)
+
+  const columns = useMemo<ColumnDef<Project>[]>(
+    () => [
+      {
+        accessorKey: 'title',
+        header: 'Project',
+        cell: (info) => (
+          <Box>
+            <Typography variant="subtitle2" fontWeight={600}>
+              {info.getValue<string>()}
+            </Typography>
+            <Typography variant="body2" color="text.secondary">
+              {info.row.original.description}
+            </Typography>
+          </Box>
+        ),
+      },
+      {
+        accessorKey: 'stack',
+        header: 'Tech Stack',
+        enableSorting: false,
+        cell: (info) => (
+          <Stack direction="row" flexWrap="wrap" gap={0.5} sx={{ minWidth: 160 }}>
+            {info.getValue<string[]>().map((tech) => (
+              <Chip key={tech} label={tech} size="small" variant="outlined" />
+            ))}
+          </Stack>
+        ),
+      },
+      {
+        accessorKey: 'type',
+        header: 'Type',
+        cell: (info) => <Chip label={info.getValue<string>()} size="small" color="secondary" variant="outlined" />,
+      },
+      {
+        accessorKey: 'year',
+        header: 'Year',
+        cell: (info) => info.getValue<number>(),
+      },
+      {
+        id: 'links',
+        header: 'Links',
+        enableSorting: false,
+        cell: (info) => (
+          <Stack direction="row" spacing={0.5}>
+            <IconButton
+              component="a"
+              href={info.row.original.github}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${info.row.original.title} on GitHub`}
+              size="small"
+            >
+              <GitHubIcon fontSize="small" />
+            </IconButton>
+            <IconButton
+              component="a"
+              href={info.row.original.live}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${info.row.original.title} live demo`}
+              size="small"
+            >
+              <LaunchIcon fontSize="small" />
+            </IconButton>
+          </Stack>
+        ),
+      },
+    ],
+    [],
+  )
+
+  const table = useReactTable({
+    data: projects,
+    columns,
+    state: { sorting, globalFilter: projectSearch },
+    onSortingChange: setSorting,
+    onGlobalFilterChange: setProjectSearch,
+    getCoreRowModel: getCoreRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    getPaginationRowModel: getPaginationRowModel(),
+    initialState: { pagination: { pageIndex: 0, pageSize: 5 } },
+  })
+
+  return (
+    <Stack spacing={2}>
+      <Stack
+        direction={{ xs: 'column', sm: 'row' }}
+        spacing={2}
+        alignItems={{ sm: 'center' }}
+      >
+        <TextField
+          value={projectSearch}
+          onChange={(event) => setProjectSearch(event.target.value)}
+          placeholder="Search projects, stack, type…"
+          size="small"
+          sx={{ minWidth: { sm: 300 } }}
+          slotProps={{
+            input: {
+              startAdornment: <SearchIcon fontSize="small" sx={{ mr: 1, color: 'text.secondary' }} />,
+            },
+          }}
+        />
+        <Typography variant="body2" color="text.secondary">
+          {table.getFilteredRowModel().rows.length} project(s)
+        </Typography>
+      </Stack>
+
+      <TableContainer sx={{ border: 1, borderColor: 'divider', borderRadius: 2 }}>
+        <Table sx={{ minWidth: 720 }}>
+          <TableHead>
+            {table.getHeaderGroups().map((headerGroup) => (
+              <TableRow key={headerGroup.id}>
+                {headerGroup.headers.map((header) => {
+                  const canSort = header.column.getCanSort()
+                  const sorted = header.column.getIsSorted()
+                  return (
+                    <TableCell key={header.id}>
+                      {canSort ? (
+                        <Button
+                          size="small"
+                          color="inherit"
+                          onClick={header.column.getToggleSortingHandler()}
+                          endIcon={
+                            sorted === 'asc' ? (
+                              <ArrowUpwardIcon fontSize="small" />
+                            ) : sorted === 'desc' ? (
+                              <ArrowDownwardIcon fontSize="small" />
+                            ) : (
+                              <UnfoldMoreIcon fontSize="small" />
+                            )
+                          }
+                          sx={{ textTransform: 'none', px: 0.5 }}
+                        >
+                          {flexRender(header.column.columnDef.header, header.getContext())}
+                        </Button>
+                      ) : (
+                        flexRender(header.column.columnDef.header, header.getContext())
+                      )}
+                    </TableCell>
+                  )
+                })}
+              </TableRow>
+            ))}
+          </TableHead>
+          <TableBody>
+            {table.getRowModel().rows.map((row) => (
+              <TableRow key={row.id} hover>
+                {row.getVisibleCells().map((cell) => (
+                  <TableCell key={cell.id}>
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))}
+            {table.getRowModel().rows.length === 0 && (
+              <TableRow>
+                <TableCell colSpan={columns.length} align="center" sx={{ py: 4 }}>
+                  <Typography color="text.secondary">No projects match “{projectSearch}”.</Typography>
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
+      </TableContainer>
+
+      <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between" flexWrap="wrap">
+        <FormControl size="small">
+          <InputLabel id="page-size-label">Rows per page</InputLabel>
+          <Select
+            labelId="page-size-label"
+            label="Rows per page"
+            value={pageSize}
+            onChange={(event) => {
+              const value = Number(event.target.value)
+              setPageSize(value)
+              table.setPageSize(value)
+            }}
+          >
+            <MenuItem value={5}>5</MenuItem>
+            <MenuItem value={10}>10</MenuItem>
+          </Select>
+        </FormControl>
+        <Stack direction="row" spacing={1} alignItems="center">
+          <Button
+            size="small"
+            variant="outlined"
+            disabled={!table.getCanPreviousPage()}
+            onClick={() => table.previousPage()}
+          >
+            Previous
+          </Button>
+          <Typography variant="body2" color="text.secondary">
+            Page {table.getState().pagination.pageIndex + 1} of{' '}
+            {Math.max(table.getPageCount(), 1)}
+          </Typography>
+          <Button
+            size="small"
+            variant="outlined"
+            disabled={!table.getCanNextPage()}
+            onClick={() => table.nextPage()}
+          >
+            Next
+          </Button>
+        </Stack>
+      </Stack>
+    </Stack>
+  )
+}

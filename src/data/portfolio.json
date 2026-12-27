@@ -1,0 +1,176 @@
+{
+  "personal": {
+    "name": "Your Name",
+    "role": "Full-Stack Developer",
+    "tagline": "I build fast, accessible web apps with React, TypeScript and Node.",
+    "summary": "Placeholder summary: a developer who enjoys turning ideas into reliable products — from responsive interfaces to the APIs and databases behind them. Replace this text, and everything else in this file, with your own details.",
+    "location": "City, Country",
+    "email": "hello@example.com",
+    "availability": "Open to new opportunities",
+    "stats": [
+      { "label": "Years of experience", "value": "5+" },
+      { "label": "Projects shipped", "value": "24" },
+      { "label": "Technologies", "value": "12+" },
+      { "label": "Cups of coffee", "value": "∞" }
+    ],
+    "socials": [
+      { "label": "GitHub", "url": "https://github.com/YourUsername" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/yourname/" },
+      { "label": "Twitter", "url": "https://twitter.com/yourname" }
+    ]
+  },
+  "about": {
+    "bio": [
+      "Placeholder bio paragraph one: where you started, what you studied or built first, and what pulled you into development.",
+      "Placeholder bio paragraph two: the kind of work you do now, the problems you enjoy solving, and what you are learning next."
+    ],
+    "highlights": [
+      "Shipped responsive, accessible interfaces used by real users",
+      "Built REST APIs and databases behind production features",
+      "Comfortable end-to-end: design, code, tests, deployment",
+      "Clear communicator who documents decisions, not just code"
+    ]
+  },
+  "skills": [
+    { "name": "React", "category": "Frontend", "proficiency": 90, "years": 3 },
+    { "name": "TypeScript", "category": "Frontend", "proficiency": 85, "years": 3 },
+    { "name": "Material UI", "category": "Frontend", "proficiency": 80, "years": 2 },
+    { "name": "CSS / Responsive Design", "category": "Frontend", "proficiency": 88, "years": 3 },
+    { "name": "Node.js", "category": "Backend", "proficiency": 75, "years": 2 },
+    { "name": "Express", "category": "Backend", "proficiency": 70, "years": 2 },
+    { "name": "PostgreSQL", "category": "Backend", "proficiency": 65, "years": 2 },
+    { "name": "REST APIs", "category": "Backend", "proficiency": 82, "years": 3 },
+    { "name": "Git & GitHub", "category": "Tools", "proficiency": 85, "years": 3 },
+    { "name": "Vite", "category": "Tools", "proficiency": 80, "years": 2 },
+    { "name": "Docker", "category": "Tools", "proficiency": 55, "years": 1 },
+    { "name": "Figma", "category": "Tools", "proficiency": 60, "years": 2 }
+  ],
+  "projects": [
+    {
+      "id": "task-board",
+      "title": "Team Task Board",
+      "description": "Kanban board with drag-and-drop columns, realtime updates and role-based access for small teams.",
+      "stack": ["React", "TypeScript", "Node.js", "PostgreSQL"],
+      "type": "Web App",
+      "year": 2025,
+      "github": "https://github.com/your-username/task-board",
+      "live": "https://example.com/task-board"
+    },
+    {
+      "id": "shopfront",
+      "title": "Shopfront Storefront",
+      "description": "E-commerce front end with cart, checkout flow and product filtering, achieving a 98 Lighthouse performance score.",
+      "stack": ["React", "Material UI", "Stripe"],
+      "type": "Web App",
+      "year": 2025,
+      "github": "https://github.com/your-username/shopfront",
+      "live": "https://example.com/shopfront"
+    },
+    {
+      "id": "weather-api",
+      "title": "Weather API Service",
+      "description": "REST API aggregating multiple weather providers with caching, rate limiting and OpenAPI docs.",
+      "stack": ["Node.js", "Express", "Redis"],
+      "type": "API",
+      "year": 2024,
+      "github": "https://github.com/your-username/weather-api",
+      "live": "https://example.com/weather-api"
+    },
+    {
+      "id": "portfolio-site",
+      "title": "This Portfolio",
+      "description": "Single-page portfolio driven entirely by one JSON data file — swap the file, swap the whole site.",
+      "stack": ["React", "TypeScript", "TanStack Router", "MUI"],
+      "type": "Website",
+      "year": 2026,
+      "github": "https://github.com/your-username/portfolio",
+      "live": "https://example.com/portfolio"
+    },
+    {
+      "id": "chat-widget",
+      "title": "Support Chat Widget",
+      "description": "Embeddable chat widget for SaaS sites with typing indicators, file upload and transcript export.",
+      "stack": ["TypeScript", "WebSockets", "React"],
+      "type": "Widget",
+      "year": 2024,
+      "github": "https://github.com/your-username/chat-widget",
+      "live": "https://example.com/chat-widget"
+    },
+    {
+      "id": "data-dashboard",
+      "title": "Sales Data Dashboard",
+      "description": "Dashboard visualising sales pipelines with sortable tables, filters and CSV export for stakeholders.",
+      "stack": ["React", "TanStack Table", "Material UI"],
+      "type": "Web App",
+      "year": 2024,
+      "github": "https://github.com/your-username/data-dashboard",
+      "live": "https://example.com/data-dashboard"
+    },
+    {
+      "id": "notes-cli",
+      "title": "Notes CLI",
+      "description": "Command-line notes app with tagging, full-text search and encrypted local storage.",
+      "stack": ["Node.js", "TypeScript"],
+      "type": "CLI",
+      "year": 2023,
+      "github": "https://github.com/your-username/notes-cli",
+      "live": "https://example.com/notes-cli"
+    },
+    {
+      "id": "fitness-tracker",
+      "title": "Fitness Tracker PWA",
+      "description": "Offline-first workout tracker installable as a PWA, syncing when back online.",
+      "stack": ["React", "PWA", "IndexedDB"],
+      "type": "Web App",
+      "year": 2023,
+      "github": "https://github.com/your-username/fitness-tracker",
+      "live": "https://example.com/fitness-tracker"
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp-senior",
+      "role": "Senior Frontend Developer",
+      "company": "Placeholder Company Inc.",
+      "location": "Remote",
+      "startDate": "Jan 2024",
+      "endDate": "Present",
+      "summary": "Leading front-end work on a customer-facing SaaS product used by thousands of teams.",
+      "achievements": [
+        "Rebuilt the onboarding flow, lifting activation by 18%",
+        "Introduced a shared component library adopted by 3 squads",
+        "Mentoring two junior developers through code reviews"
+      ],
+      "skills": ["React", "TypeScript", "Material UI", "Team Leadership"]
+    },
+    {
+      "id": "exp-dev",
+      "role": "Full-Stack Developer",
+      "company": "Another Placeholder Ltd.",
+      "location": "Your City",
+      "startDate": "Jun 2022",
+      "endDate": "Dec 2023",
+      "summary": "Built features across the stack for e-commerce and internal-tooling clients.",
+      "achievements": [
+        "Shipped a checkout redesign that cut cart abandonment by 12%",
+        "Designed REST endpoints serving the mobile and web apps",
+        "Set up CI so deploys went from weekly to on-merge"
+      ],
+      "skills": ["Node.js", "PostgreSQL", "REST APIs", "Git & GitHub"]
+    },
+    {
+      "id": "exp-junior",
+      "role": "Junior Developer",
+      "company": "First Placeholder Studio",
+      "location": "Your City",
+      "startDate": "Jan 2021",
+      "endDate": "May 2022",
+      "summary": "First professional role: marketing sites, landing pages and bug fixes under senior guidance.",
+      "achievements": [
+        "Coded 20+ responsive landing pages from Figma designs",
+        "Fixed accessibility issues to meet WCAG AA on key pages"
+      ],
+      "skills": ["CSS / Responsive Design", "JavaScript", "Figma"]
+    }
+  ]
+}
