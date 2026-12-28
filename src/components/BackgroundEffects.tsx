@@ -1,22 +1,7 @@
-import { keyframes } from '@emotion/react'
-import { Box, useMediaQuery, useTheme } from '@mui/material'
+import { Box, useTheme } from '@mui/material'
 import { useEffect, useRef } from 'react'
 import type { BackgroundConfig } from '../types/portfolio'
-
-const driftA = keyframes({
-  '0%': { transform: 'translate(0, 0) scale(1)' },
-  '100%': { transform: 'translate(120px, -60px) scale(1.15)' },
-})
-
-const driftB = keyframes({
-  '0%': { transform: 'translate(0, 0) scale(1.1)' },
-  '100%': { transform: 'translate(-100px, 80px) scale(0.95)' },
-})
-
-const driftC = keyframes({
-  '0%': { transform: 'translate(0, 0) scale(1)' },
-  '100%': { transform: 'translate(-80px, -40px) scale(1.2)' },
-})
+import './BackgroundEffects.css'
 
 function clampIntensity(value: number | undefined): number {
   if (value === undefined || !Number.isFinite(value)) return 0.6
@@ -42,6 +27,7 @@ function CursorGlow({ color, opacity }: { color: string; opacity: number }) {
     }
 
     const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return
       x = event.clientX
       y = event.clientY
       if (!pending) {
@@ -88,16 +74,14 @@ function CursorGlow({ color, opacity }: { color: string; opacity: number }) {
  */
 export function BackgroundEffects({ background }: { background?: BackgroundConfig }) {
   const theme = useTheme()
-  const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)', {
-    noSsr: true,
-  })
-  const finePointer = useMediaQuery('(pointer: fine)', { noSsr: true })
 
   const intensity = clampIntensity(background?.intensity)
   const isDark = theme.palette.mode === 'dark'
   const ambientOpacity = intensity * (isDark ? 1 : 0.55)
   const showAmbient = background?.effect === 'aurora'
-  const showGlow = background?.interactive === true && finePointer && !prefersReducedMotion
+  // Deliberately not gated on prefers-reduced-motion: the owner opts into
+  // these ambient effects site-wide via the theme config in portfolio data.
+  const showGlow = background?.interactive === true
 
   if (!showAmbient && !showGlow) return null
 
@@ -122,6 +106,7 @@ export function BackgroundEffects({ background }: { background?: BackgroundConfi
       {showAmbient && (
         <>
           <Box
+            className="background-blob-a"
             sx={{
               ...blobBase,
               width: '55vmax',
@@ -130,10 +115,10 @@ export function BackgroundEffects({ background }: { background?: BackgroundConfi
               left: '-10%',
               background: `radial-gradient(circle, ${theme.palette.primary.main} 0%, transparent 65%)`,
               opacity: ambientOpacity * 0.5,
-              animation: prefersReducedMotion ? 'none' : `${driftA} 26s ease-in-out infinite alternate`,
             }}
           />
           <Box
+            className="background-blob-b"
             sx={{
               ...blobBase,
               width: '50vmax',
@@ -142,10 +127,10 @@ export function BackgroundEffects({ background }: { background?: BackgroundConfi
               right: '-10%',
               background: `radial-gradient(circle, ${theme.palette.secondary.main} 0%, transparent 65%)`,
               opacity: ambientOpacity * 0.45,
-              animation: prefersReducedMotion ? 'none' : `${driftB} 32s ease-in-out infinite alternate`,
             }}
           />
           <Box
+            className="background-blob-c"
             sx={{
               ...blobBase,
               width: '35vmax',
@@ -154,7 +139,6 @@ export function BackgroundEffects({ background }: { background?: BackgroundConfi
               left: '55%',
               background: `radial-gradient(circle, ${theme.palette.primary.main} 0%, transparent 65%)`,
               opacity: ambientOpacity * 0.3,
-              animation: prefersReducedMotion ? 'none' : `${driftC} 38s ease-in-out infinite alternate`,
             }}
           />
         </>

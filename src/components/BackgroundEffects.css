@@ -1,0 +1,38 @@
+@keyframes background-drift-a {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(180px, -90px) scale(1.25);
+  }
+}
+
+@keyframes background-drift-b {
+  from {
+    transform: translate(0, 0) scale(1.1);
+  }
+  to {
+    transform: translate(-160px, 120px) scale(0.9);
+  }
+}
+
+@keyframes background-drift-c {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-130px, -80px) scale(1.3);
+  }
+}
+
+.background-blob-a {
+  animation: background-drift-a 2s ease-in-out infinite alternate;
+}
+
+.background-blob-b {
+  animation: background-drift-b 2.5s ease-in-out infinite alternate;
+}
+
+.background-blob-c {
+  animation: background-drift-c 3s ease-in-out infinite alternate;
+}
