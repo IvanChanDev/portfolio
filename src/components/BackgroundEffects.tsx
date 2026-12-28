@@ -53,7 +53,7 @@ function CursorGlow({ color, opacity }: { color: string; opacity: number }) {
         width: 600,
         height: 600,
         borderRadius: '50%',
-        background: `radial-gradient(circle, ${color} 0%, transparent 65%)`,
+        background: `radial-gradient(circle, ${color} 0%, transparent 55%)`,
         opacity: 0,
         transition: 'opacity 0.6s ease',
         willChange: 'transform',
@@ -144,7 +144,7 @@ export function BackgroundEffects({ background }: { background?: BackgroundConfi
         </>
       )}
       {showGlow && (
-        <CursorGlow color={theme.palette.primary.main} opacity={Math.min(0.35, intensity * 0.5)} />
+        <CursorGlow color={theme.palette.primary.main} opacity={Math.min(0.15, intensity * 0.25)} />
       )}
     </Box>
   )
