@@ -22,6 +22,7 @@ import {
   TableRow,
   TextField,
   Typography,
+  useTheme,
 } from '@mui/material'
 import {
   flexRender,
@@ -35,12 +36,15 @@ import type { ColumnDef, SortingState } from '@tanstack/react-table'
 import { useMemo, useState } from 'react'
 import { useAppStore } from '../store/useAppStore'
 import type { Project } from '../types/portfolio'
+import { TAG_COLORS, assignTagColors, hashTagName } from '../utils/tagColors'
 
 export function ProjectsTable({ projects }: { projects: Project[] }) {
   const [sorting, setSorting] = useState<SortingState>([{ id: 'year', desc: true }])
   const [pageSize, setPageSize] = useState(5)
   const projectSearch = useAppStore((state) => state.projectSearch)
   const setProjectSearch = useAppStore((state) => state.setProjectSearch)
+  const theme = useTheme()
+  const tagPalette = TAG_COLORS[theme.palette.mode]
 
   const columns = useMemo<ColumnDef<Project>[]>(
     () => [
@@ -62,18 +66,50 @@ export function ProjectsTable({ projects }: { projects: Project[] }) {
         accessorKey: 'stack',
         header: 'Tech Stack',
         enableSorting: false,
-        cell: (info) => (
-          <Stack direction="row" flexWrap="wrap" gap={0.5} sx={{ minWidth: 160 }}>
-            {info.getValue<string[]>().map((tech) => (
-              <Chip key={tech} label={tech} size="small" variant="outlined" />
-            ))}
-          </Stack>
-        ),
+        cell: (info) => {
+          const techs = info.getValue<string[]>()
+          const colors = assignTagColors(techs, tagPalette)
+          return (
+            <Stack direction="row" flexWrap="wrap" gap={0.5} sx={{ minWidth: 160 }}>
+              {techs.map((tech) => {
+                const tagColor = colors.get(tech)
+                return (
+                  <Chip
+                    key={tech}
+                    label={tech}
+                    size="small"
+                    variant="outlined"
+                    sx={{
+                      color: tagColor?.text,
+                      borderColor: tagColor?.border,
+                      backgroundColor: tagColor?.background,
+                    }}
+                  />
+                )
+              })}
+            </Stack>
+          )
+        },
       },
       {
         accessorKey: 'type',
         header: 'Type',
-        cell: (info) => <Chip label={info.getValue<string>()} size="small" color="secondary" variant="outlined" />,
+        cell: (info) => {
+          const type = info.getValue<string>()
+          const tagColor = tagPalette[hashTagName(type) % tagPalette.length]
+          return (
+            <Chip
+              label={type}
+              size="small"
+              variant="outlined"
+              sx={{
+                color: tagColor.text,
+                borderColor: tagColor.border,
+                backgroundColor: tagColor.background,
+              }}
+            />
+          )
+        },
       },
       {
         accessorKey: 'year',
@@ -110,7 +146,7 @@ export function ProjectsTable({ projects }: { projects: Project[] }) {
         ),
       },
     ],
-    [],
+    [tagPalette],
   )
 
   const table = useReactTable({

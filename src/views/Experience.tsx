@@ -3,66 +3,7 @@ import LocationOnIcon from '@mui/icons-material/LocationOn'
 import { Box, Chip, Paper, Stack, Typography, useTheme } from '@mui/material'
 import { usePortfolio } from '../hooks/usePortfolio'
 import type { ExperienceItem } from '../types/portfolio'
-
-interface TagColor {
-  text: string
-  border: string
-  background: string
-}
-
-function makeTagColors(
-  bases: string[],
-  borderAlpha: string,
-  backgroundAlpha: string,
-): TagColor[] {
-  return bases.map((base) => ({
-    text: base,
-    border: `${base}${borderAlpha}`,
-    background: `${base}${backgroundAlpha}`,
-  }))
-}
-
-const TAG_COLORS: Record<'dark' | 'light', TagColor[]> = {
-  dark: makeTagColors(
-    ['#22d3ee', '#a78bfa', '#f472b6', '#fbbf24', '#4ade80', '#fb923c', '#60a5fa', '#f87171'],
-    '99',
-    '1f',
-  ),
-  light: makeTagColors(
-    ['#0e7490', '#6d28d9', '#be185d', '#b45309', '#15803d', '#c2410c', '#2563eb', '#dc2626'],
-    '80',
-    '14',
-  ),
-}
-
-/** Stable name hash so a skill keeps the same colour across entries and reloads. */
-function hashSkillName(name: string): number {
-  let hash = 5381
-  for (let i = 0; i < name.length; i++) {
-    hash = ((hash << 5) + hash + name.charCodeAt(i)) >>> 0
-  }
-  return hash
-}
-
-/**
- * Assign each skill a palette colour by name hash, advancing past colours
- * already used in the same entry so tags within one entry never collide.
- */
-function assignTagColors(skills: string[], palette: TagColor[]): Map<string, TagColor> {
-  const used = new Set<number>()
-  const colors = new Map<string, TagColor>()
-  for (const skill of skills) {
-    let index = hashSkillName(skill) % palette.length
-    let attempts = 0
-    while (used.has(index) && attempts < palette.length) {
-      index = (index + 1) % palette.length
-      attempts += 1
-    }
-    used.add(index)
-    colors.set(skill, palette[index])
-  }
-  return colors
-}
+import { TAG_COLORS, assignTagColors } from '../utils/tagColors'
 
 export function Experience() {
   const theme = useTheme()
