@@ -29,6 +29,7 @@ import {
 } from '@mui/material'
 import { Outlet, useNavigate, useRouterState } from '@tanstack/react-router'
 import type { ReactElement } from 'react'
+import { BackgroundEffects } from './BackgroundEffects'
 import { usePortfolio } from '../hooks/usePortfolio'
 import { useAppStore } from '../store/useAppStore'
 const DRAWER_WIDTH = 260
@@ -86,12 +87,15 @@ export function Layout() {
     void navigate({ to })
   }
 
+  const siteDefaultMode = data?.theme?.defaultMode === 'light' ? 'light' : 'dark'
+  const effectiveThemeMode = themeMode ?? siteDefaultMode
+
   const themeToggleLabel =
-    themeMode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+    effectiveThemeMode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
   const themeToggle = (
     <Tooltip title={themeToggleLabel}>
-      <IconButton onClick={toggleTheme} aria-label={themeToggleLabel}>
-        {themeMode === 'dark' ? <LightModeIcon /> : <DarkModeIcon />}
+      <IconButton onClick={() => toggleTheme(effectiveThemeMode)} aria-label={themeToggleLabel}>
+        {effectiveThemeMode === 'dark' ? <LightModeIcon /> : <DarkModeIcon />}
       </IconButton>
     </Tooltip>
   )
@@ -147,6 +151,7 @@ export function Layout() {
 
   return (
     <Box sx={{ display: 'flex', minHeight: '100vh' }}>
+      <BackgroundEffects background={data?.theme?.background} />
       {/* Desktop sidebar */}
       <Drawer
         variant="permanent"
@@ -174,7 +179,16 @@ export function Layout() {
         {navContent}
       </Drawer>
 
-      <Box sx={{ flexGrow: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+      <Box
+        sx={{
+          flexGrow: 1,
+          minWidth: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          position: 'relative',
+          zIndex: 1,
+        }}
+      >
         <AppBar
           position="sticky"
           color="transparent"

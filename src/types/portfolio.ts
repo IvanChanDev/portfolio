@@ -56,10 +56,30 @@ export interface ExperienceItem {
   skills: string[]
 }
 
+export interface ModePalette {
+  primary: string
+  secondary: string
+}
+
+export interface BackgroundConfig {
+  effect?: 'aurora' | 'none'
+  /** 0–1, scales ambient and cursor-glow opacity. */
+  intensity?: number
+  interactive?: boolean
+}
+
+export interface ThemeConfig {
+  defaultMode?: 'dark' | 'light'
+  dark?: ModePalette
+  light?: ModePalette
+  background?: BackgroundConfig
+}
+
 export interface PortfolioData {
   personal: Personal
   about: About
   skills: Skill[]
   projects: Project[]
   experience: ExperienceItem[]
+  theme?: ThemeConfig
 }

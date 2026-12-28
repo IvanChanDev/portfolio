@@ -172,5 +172,11 @@
       ],
       "skills": ["CSS / Responsive Design", "JavaScript", "Figma"]
     }
-  ]
+  ],
+  "theme": {
+    "defaultMode": "dark",
+    "dark": { "primary": "#22d3ee", "secondary": "#a78bfa" },
+    "light": { "primary": "#0891b2", "secondary": "#7c3aed" },
+    "background": { "effect": "aurora", "intensity": 0.6, "interactive": true }
+  }
 }
