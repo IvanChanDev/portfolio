@@ -1,4 +1,4 @@
-import { createTheme } from '@mui/material/styles'
+import { alpha, createTheme } from '@mui/material/styles'
 import type { ThemeConfig } from './types/portfolio'
 
 export type ThemeMode = 'dark' | 'light'
@@ -38,7 +38,7 @@ export function createPortfolioTheme(mode: ThemeMode, siteTheme?: ThemeConfig) {
       secondary: { main: secondaryMain },
       background: {
         default: isDark ? '#0b1220' : '#f8fafc',
-        paper: isDark ? '#111a2e' : '#ffffff',
+        paper: alpha(isDark ? '#111a2e' : '#ffffff', 0.3),
       },
       text: {
         primary: isDark ? '#e8eef8' : '#0f172a',
