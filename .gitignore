@@ -15,6 +15,11 @@ dist-ssr
 wrangler.jsonc
 *.local
 
+# Playwright test artifacts
+playwright-report/
+test-results/
+playwright/.auth/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
