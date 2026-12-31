@@ -186,9 +186,21 @@ export function ProjectsTable({ projects }: { projects: Project[] }) {
         </Typography>
       </Stack>
 
-      <TableContainer sx={{ border: 1, borderColor: 'divider', borderRadius: 2 }}>
+      <TableContainer
+        sx={{ border: 1, borderColor: 'divider', borderRadius: 2, bgcolor: 'background.paper' }}
+      >
         <Table sx={{ minWidth: 720 }}>
-          <TableHead>
+          <TableHead
+            sx={{
+              bgcolor: 'background.paper',
+              '& .MuiTableCell-root': {
+                fontWeight: 600,
+                color: 'text.primary',
+                borderBottom: 1,
+                borderColor: 'divider',
+              },
+            }}
+          >
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => {
@@ -223,11 +235,19 @@ export function ProjectsTable({ projects }: { projects: Project[] }) {
               </TableRow>
             ))}
           </TableHead>
-          <TableBody>
+          <TableBody
+            sx={{
+              '& .MuiTableRow:last-child .MuiTableCell-root': { borderBottom: 0 },
+            }}
+          >
             {table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} hover>
+              <TableRow
+                key={row.id}
+                hover
+                sx={{ '&:hover': { bgcolor: 'action.hover' } }}
+              >
                 {row.getVisibleCells().map((cell) => (
-                  <TableCell key={cell.id}>
+                  <TableCell key={cell.id} sx={{ py: 1.5 }}>
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>
                 ))}
@@ -245,7 +265,7 @@ export function ProjectsTable({ projects }: { projects: Project[] }) {
       </TableContainer>
 
       <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between" flexWrap="wrap">
-        <FormControl size="small">
+        <FormControl size="small" sx={{ minWidth: 128 }}>
           <InputLabel id="page-size-label">Rows per page</InputLabel>
           <Select
             labelId="page-size-label"
