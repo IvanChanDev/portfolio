@@ -40,7 +40,12 @@ test.describe('Projects table', () => {
   })
 
   test('opens GitHub link in new tab', async ({ page }) => {
-    const project = portfolioData.projects[0]
+    const project = portfolioData.projects.find((p) => p.github)
+    if (!project) {
+      test.skip(true, 'No project has a GitHub link')
+      return
+    }
+    await page.getByPlaceholder('Search projects, stack, type…').fill(project.title)
     const [newPage] = await Promise.all([
       page.context().waitForEvent('page'),
       page.getByRole('link', { name: `${project.title} on GitHub` }).click(),
@@ -50,13 +55,35 @@ test.describe('Projects table', () => {
   })
 
   test('opens live link in new tab', async ({ page }) => {
-    const project = portfolioData.projects[0]
+    const project = portfolioData.projects.find((p) => p.live)
+    if (!project) {
+      test.skip(true, 'No project has a live link')
+      return
+    }
+    await page.getByPlaceholder('Search projects, stack, type…').fill(project.title)
     const [newPage] = await Promise.all([
       page.context().waitForEvent('page'),
       page.getByRole('link', { name: `${project.title} live demo` }).click(),
     ])
     await newPage.waitForLoadState()
     await expect(newPage).toHaveURL(project.live)
+  })
+
+  test('hides link buttons for projects without them', async ({ page }) => {
+    const withoutGithub = portfolioData.projects.find((p) => !p.github)
+    if (withoutGithub) {
+      await page.getByPlaceholder('Search projects, stack, type…').fill(withoutGithub.title)
+      await expect(
+        page.getByRole('link', { name: `${withoutGithub.title} on GitHub` }),
+      ).toHaveCount(0)
+    }
+    const withoutLive = portfolioData.projects.find((p) => !p.live)
+    if (withoutLive) {
+      await page.getByPlaceholder('Search projects, stack, type…').fill(withoutLive.title)
+      await expect(
+        page.getByRole('link', { name: `${withoutLive.title} live demo` }),
+      ).toHaveCount(0)
+    }
   })
 
   test('pagination controls work', async ({ page }) => {

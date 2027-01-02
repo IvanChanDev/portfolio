@@ -120,30 +120,37 @@ export function ProjectsTable({ projects }: { projects: Project[] }) {
         id: 'links',
         header: 'Links',
         enableSorting: false,
-        cell: (info) => (
-          <Stack direction="row" spacing={0.5}>
-            <IconButton
-              component="a"
-              href={info.row.original.github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`${info.row.original.title} on GitHub`}
-              size="small"
-            >
-              <GitHubIcon fontSize="small" />
-            </IconButton>
-            <IconButton
-              component="a"
-              href={info.row.original.live}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`${info.row.original.title} live demo`}
-              size="small"
-            >
-              <LaunchIcon fontSize="small" />
-            </IconButton>
-          </Stack>
-        ),
+        cell: (info) => {
+          const project = info.row.original
+          return (
+            <Stack direction="row" spacing={0.5}>
+              {project.github && (
+                <IconButton
+                  component="a"
+                  href={project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${project.title} on GitHub`}
+                  size="small"
+                >
+                  <GitHubIcon fontSize="small" />
+                </IconButton>
+              )}
+              {project.live && (
+                <IconButton
+                  component="a"
+                  href={project.live}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${project.title} live demo`}
+                  size="small"
+                >
+                  <LaunchIcon fontSize="small" />
+                </IconButton>
+              )}
+            </Stack>
+          )
+        },
       },
     ],
     [tagPalette],

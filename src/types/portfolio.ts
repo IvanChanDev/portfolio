@@ -40,8 +40,8 @@ export interface Project {
   stack: string[]
   type: string
   year: number
-  github: string
-  live: string
+  github?: string
+  live?: string
 }
 
 export interface ExperienceItem {
